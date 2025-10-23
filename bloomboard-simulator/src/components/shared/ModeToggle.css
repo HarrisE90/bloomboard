@@ -1,0 +1,49 @@
+.mode-toggle {
+  position: relative;
+  display: flex;
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-full);
+  padding: 4px;
+  gap: 4px;
+}
+
+.mode-indicator {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  height: calc(100% - 8px);
+  background-color: white;
+  border-radius: var(--radius-full);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 0;
+}
+
+.mode-button {
+  position: relative;
+  z-index: 1;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  font-size: var(--font-sm);
+  transition: color 0.3s;
+  color: rgba(255, 255, 255, 0.8);
+  background: none;
+}
+
+.mode-button.active {
+  color: var(--color-pink);
+}
+
+.mode-button:hover {
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .mode-button {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: var(--font-xs);
+  }
+}
+

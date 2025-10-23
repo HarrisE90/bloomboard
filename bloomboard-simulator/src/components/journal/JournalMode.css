@@ -1,0 +1,69 @@
+.journal-mode {
+  padding: var(--spacing-xl);
+}
+
+.journal-preview {
+  display: flex;
+  gap: var(--spacing-lg);
+  justify-content: center;
+  max-width: 800px;
+  margin: 0 auto var(--spacing-xxl);
+  flex-wrap: wrap;
+}
+
+.bloom-card-mock {
+  width: 300px;
+  background-color: white;
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  animation: fadeSlideUp 1s ease-out;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bloom-header-mock {
+  height: 24px;
+  background: linear-gradient(90deg, var(--color-whisper), var(--color-sacred));
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.bloom-content-mock {
+  height: 80px;
+  background-color: var(--color-light);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-md);
+}
+
+.bloom-tags-mock {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.bloom-tags-mock::before,
+.bloom-tags-mock::after {
+  content: '';
+  height: 24px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-bloom);
+  opacity: 0.3;
+}
+
+.bloom-tags-mock::before {
+  width: 60px;
+}
+
+.bloom-tags-mock::after {
+  width: 80px;
+}
+
