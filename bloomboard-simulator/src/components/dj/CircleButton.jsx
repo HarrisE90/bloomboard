@@ -1,0 +1,126 @@
+import { motion } from 'framer-motion';
+import { useState } from 'react';
+
+// Ripple component for touch feedback
+function ButtonRipple({ x, y }) {
+  return (
+    <motion.div
+      className="absolute rounded-full pointer-events-none"
+      style={{
+        left: x,
+        top: y,
+        width: 8,
+        height: 8,
+        background: 'rgba(232, 213, 183, 0.5)',
+        transform: 'translate(-50%, -50%)',
+      }}
+      initial={{ scale: 0, opacity: 0.8 }}
+      animate={{ scale: 6, opacity: 0 }}
+      transition={{ duration: 0.5, ease: 'easeOut' }}
+    />
+  );
+}
+
+export function CircleButton({ icon: Icon, label, onClick }) {
+  const [isHovered, setIsHovered] = useState(false);
+  const [isPressed, setIsPressed] = useState(false);
+  const [ripples, setRipples] = useState([]);
+
+  const handleClick = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const id = Date.now();
+    setRipples((prev) => [...prev, { id, x, y }]);
+    setTimeout(() => setRipples((prev) => prev.filter((r) => r.id !== id)), 500);
+    onClick?.();
+  };
+
+  return (
+    <motion.button
+      className="rounded-full flex items-center justify-center group relative cursor-pointer overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2"
+      style={{
+        width: '56px',
+        height: '56px',
+        minWidth: '44px',
+        minHeight: '44px',
+        background: 'linear-gradient(145deg, #FFFAF5, #F5EBE0, #EFE5D8, #E8DDD0)',
+        boxShadow: isPressed 
+          ? `0 1px 2px rgba(0,0,0,0.2),
+             inset 0 3px 6px rgba(170,160,150,0.35)`
+          : `0 5px 12px rgba(0,0,0,0.2),
+             0 3px 6px rgba(0,0,0,0.15),
+             inset 0 3px 4px rgba(255,255,255,0.95),
+             inset 0 -3px 4px rgba(170,160,150,0.45)`,
+        transform: isPressed ? 'translateY(3px)' : 'translateY(0)',
+        transition: 'box-shadow 0.1s ease-out, transform 0.1s ease-out',
+      }}
+      onClick={handleClick}
+      onMouseDown={() => setIsPressed(true)}
+      onMouseUp={() => setIsPressed(false)}
+      onMouseLeave={() => { setIsPressed(false); setIsHovered(false); }}
+      onHoverStart={() => setIsHovered(true)}
+      onHoverEnd={() => setIsHovered(false)}
+      whileHover={{ 
+        scale: 1.08,
+        y: -1,
+      }}
+      whileTap={{ 
+        scale: 0.92,
+      }}
+      transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+      aria-label={label}
+      role="button"
+      tabIndex={0}
+    >
+      {/* Hover Glow */}
+      <motion.div
+        className="absolute -inset-1.5 rounded-full pointer-events-none"
+        animate={{
+          opacity: isHovered ? 0.4 : 0,
+          scale: isHovered ? 1.1 : 1,
+        }}
+        style={{
+          background: 'radial-gradient(circle, rgba(232, 213, 183, 0.6), transparent 70%)',
+          filter: 'blur(10px)',
+        }}
+        transition={{ duration: 0.25, ease: 'easeOut' }}
+      />
+
+      <motion.div
+        animate={{
+          color: isPressed ? '#4A3D33' : isHovered ? '#5A4D43' : '#7B6E64',
+          scale: isPressed ? 0.9 : 1,
+        }}
+        transition={{ duration: 0.1, ease: 'easeOut' }}
+      >
+        <Icon className="w-7 h-7" strokeWidth={2} />
+      </motion.div>
+      
+      {/* Ripple effects */}
+      {ripples.map((ripple) => (
+        <ButtonRipple key={ripple.id} x={ripple.x} y={ripple.y} />
+      ))}
+      
+      {/* Enhanced Tooltip */}
+      <motion.div 
+        className="absolute right-full mr-3 px-3 py-1.5 bg-gray-900 text-white text-xs rounded-lg whitespace-nowrap pointer-events-none z-50"
+        initial={{ opacity: 0, x: 5 }}
+        animate={{
+          opacity: isHovered ? 1 : 0,
+          x: isHovered ? 0 : 5,
+        }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
+        style={{ 
+          fontSize: '11px',
+          boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+        }}
+      >
+        {label}
+        <div 
+          className="absolute left-full top-1/2 -translate-y-1/2 -ml-1 w-2 h-2 bg-gray-900 rotate-45"
+        />
+      </motion.div>
+    </motion.button>
+  );
+}

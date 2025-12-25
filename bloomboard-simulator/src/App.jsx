@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import AppShell from './components/layout/AppShell';
-import Landing from './components/layout/Landing';
+import { Landing } from './components/layout/Landing';
 import DJMode from './components/dj/DJMode';
 import JournalMode from './components/journal/JournalMode';
 import Settings from './components/settings/Settings';
