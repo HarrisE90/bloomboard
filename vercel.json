@@ -1,0 +1,7 @@
+{
+  "buildCommand": "cd bloomboard-simulator && npm install && npm run build",
+  "outputDirectory": "bloomboard-simulator/dist",
+  "framework": "vite",
+  "installCommand": "cd bloomboard-simulator && npm install"
+}
+
